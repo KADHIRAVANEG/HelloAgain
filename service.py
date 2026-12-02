@@ -10,11 +10,17 @@ class Handler(BaseHTTPRequestHandler):
         path = self.path.partition("?")[0]
         match path:
             case "/health":
-                self.send_json(HTTPStatus.OK, {"status": "ok"})
+                self.send_health()
             case "/hello":
-                self.send_json(HTTPStatus.OK, {"message": "Hello, world!"})
+                self.send_hello()
             case _:
                 self.send_json(HTTPStatus.NOT_FOUND, {"error": "not found"})
+
+    def send_health(self) -> None:
+        self.send_json(HTTPStatus.OK, {"status": "ok"})
+
+    def send_hello(self) -> None:
+        self.send_json(HTTPStatus.OK, {"message": "Hello, world!"})
 
     def send_json(self, status: HTTPStatus, payload: dict[str, str]) -> None:
         body = json.dumps(payload).encode("utf-8")

@@ -45,3 +45,13 @@ the process stays up but stops serving requests.
 
 With more time, I'd run the Compose crash-recovery check in CI so changes to
 the container setup get tested on every pull request.
+
+## Optional Vercel demo
+
+Import the GitHub repository as a Vercel project with the repository root as
+the project directory. The root URL redirects to `/api/hello`, and
+`/api/health` returns the same JSON as the local health endpoint. Both
+functions reuse the Docker service's response code.
+
+Use Docker Compose on your laptop to verify container health and restart
+behavior. The Vercel demo shows the HTTP responses.
