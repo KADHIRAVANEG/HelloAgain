@@ -54,6 +54,8 @@ policy to bring the service back after the process exits. The script prints
 reports it healthy again, and `/health` answers from the host.
 It uses the port published by Compose.
 
+![Terminal output showing a healthy container, a successful health response after restart, and a restart count that increased from zero to one.](docs/images/docker-recovery.png)
+
 ## Run the tests
 
 Run `python3 -m unittest -v` with Python 3.10 or later. The tests cover the
@@ -81,6 +83,8 @@ giving a short restart time to recover.
 [Open the live API demo](https://helloagain-chi.vercel.app/). Run either
 endpoint to see its HTTP status and JSON response. The raw responses are
 available at `/api/hello` and `/api/health`.
+
+![HelloAgain live demo displaying the greeting endpoint’s HTTP 200 status and JSON response.](docs/images/live-demo.png)
 
 To deploy your own demo, import the repository into Vercel with the **Other**
 preset and the repository root as the project directory. The page is served
