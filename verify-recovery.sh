@@ -2,13 +2,14 @@
 # Run from the project directory with the local service already running.
 set -eu
 
-health_url=http://127.0.0.1:8080/health
 container=$(docker compose ps -q web)
 if [ -z "$container" ]; then
     echo "Start the service with docker compose up --build --wait." >&2
     exit 1
 fi
 
+address=$(docker compose port web 8000)
+health_url="http://$address/health"
 curl -fsS --max-time 2 "$health_url" >/dev/null
 before=$(docker inspect --format '{{.RestartCount}}' "$container")
 

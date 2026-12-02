@@ -31,6 +31,13 @@ curl -fsS http://127.0.0.1:8080/hello
 
 When finished, run `docker compose down`.
 
+If port 8080 is already in use, choose another port at startup.
+
+```sh
+HELLOAGAIN_PORT=8081 docker compose up --build --wait
+curl -fsS http://127.0.0.1:8081/health
+```
+
 ## Verify recovery
 
 Start the service, then run the check below. It briefly interrupts the local
@@ -45,6 +52,7 @@ forwards it to Python. Compose configures Docker’s `unless-stopped` restart
 policy to bring the service back after the process exits. The script prints
 `Recovery verified` after the same container’s restart count increases, Docker
 reports it healthy again, and `/health` answers from the host.
+It uses the port published by Compose.
 
 ## Run the tests
 
@@ -62,6 +70,11 @@ A running process that stops answering the probe shows up as `unhealthy`.
 The restart policy reacts to process exits. If the container stays up and
 unhealthy, capture its logs, run `docker compose restart web`, and check
 `/health` again.
+
+**What I’d alert on.** Probe the published `/health` endpoint from the host
+every 10 seconds. Alert after three consecutive timeouts or non-200 responses.
+This catches a process that is still running but can’t serve requests, while
+giving a short restart time to recover.
 
 ## Optional Vercel demo
 
