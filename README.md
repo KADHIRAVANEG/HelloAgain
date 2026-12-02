@@ -1,5 +1,7 @@
 # HelloAgain
 
+[![Verify](https://github.com/KADHIRAVANEG/HelloAgain/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/KADHIRAVANEG/HelloAgain/actions/workflows/verify.yml)
+
 HelloAgain is a tiny Python HTTP service built for the SafeAI take-home.
 It runs locally in Docker Compose, serves two JSON endpoints, and includes a
 script that checks whether the container recovers after the service exits.
@@ -50,6 +52,9 @@ Run `python3 -m unittest -v` with Python 3.10 or later. The tests cover the
 JSON responses and status codes of both endpoints, the `404` for an unknown
 path, and matching responses from the Vercel handlers.
 
+GitHub Actions runs these tests and the Docker recovery check on changes to
+`main` and on pull requests.
+
 ## If the service stops responding
 
 Start with `docker compose ps` and `docker compose logs --tail=50 web`.
@@ -67,5 +72,5 @@ Docker service. Run the Compose demo locally to verify container recovery.
 
 ## With more time
 
-I’d run the recovery check in CI so every pull request verifies that the
-container restarts and becomes healthy again.
+I’d put two instances behind a local reverse proxy and send requests during
+an update to check whether any are dropped.

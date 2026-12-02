@@ -1,0 +1,43 @@
+name: Verify
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  service:
+    name: HTTP and Docker recovery
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Run HTTP tests
+        run: python3 -m unittest -v
+
+      - name: Build and start the service
+        run: docker compose up --build --wait --wait-timeout 30
+
+      - name: Verify HTTP endpoints
+        run: |
+          curl -fsS --max-time 5 http://127.0.0.1:8080/health
+          curl -fsS --max-time 5 http://127.0.0.1:8080/hello
+
+      - name: Verify automatic recovery
+        run: sh verify-recovery.sh
+
+      - name: Show container state and logs on failure
+        if: failure()
+        run: |
+          docker compose ps -a
+          docker compose logs --tail=50 web
+
+      - name: Stop the service
+        if: always()
+        run: docker compose down
