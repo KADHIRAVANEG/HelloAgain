@@ -78,10 +78,14 @@ giving a short restart time to recover.
 
 ## Optional Vercel demo
 
-Import the repository into Vercel using the repository root as the project
-directory. The root URL redirects to `/api/hello`. The health response is
-available at `/api/health`. Both functions reuse the response code from the
-Docker service. Run the Compose demo locally to verify container recovery.
+[Open the live API demo](https://helloagain-chi.vercel.app/). Run either
+endpoint to see its HTTP status and JSON response. The raw responses are
+available at `/api/hello` and `/api/health`.
+
+To deploy your own demo, import the repository into Vercel with the **Other**
+preset and the repository root as the project directory. The page is served
+from `public/`. The functions reuse the response code from the Docker
+service. Run Compose locally to verify container recovery.
 
 ## With more time
 

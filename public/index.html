@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Try the live HelloAgain HTTP endpoints and see their responses.">
+  <title>HelloAgain | API demo</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/demo.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="wordmark" href="/">HelloAgain</a>
+    <a href="https://github.com/KADHIRAVANEG/HelloAgain">GitHub repository</a>
+  </header>
+
+  <main>
+    <header class="intro">
+      <h1>Try the<br>HelloAgain API</h1>
+      <p>Try the live HTTP endpoints. The repository shows how to run the service locally and verify that Docker restarts it after the process exits.</p>
+    </header>
+
+    <section class="console" aria-label="API demo">
+      <div class="endpoints">
+        <h2>Endpoints</h2>
+        <div class="endpoint">
+          <div>
+            <a href="/api/health"><code>/api/health</code></a>
+            <p>Check whether the service responds.</p>
+          </div>
+          <button type="button" hidden data-path="/api/health" aria-label="Run health check">Run</button>
+        </div>
+        <div class="endpoint">
+          <div>
+            <a href="/api/hello"><code>/api/hello</code></a>
+            <p>Get a greeting in JSON.</p>
+          </div>
+          <button type="button" hidden data-path="/api/hello" aria-label="Run greeting request">Run</button>
+        </div>
+        <noscript><p>Open an endpoint link to view its JSON directly.</p></noscript>
+      </div>
+
+      <section class="response" aria-labelledby="response-title" aria-live="polite" aria-atomic="true">
+        <div class="response-header">
+          <h2 id="response-title">Response</h2>
+          <span id="response-status" class="status"></span>
+        </div>
+        <p id="request-path" class="request-path"></p>
+        <pre id="response-body">Choose an endpoint to see its response.</pre>
+      </section>
+    </section>
+  </main>
+</body>
+</html>
