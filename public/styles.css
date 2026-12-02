@@ -37,10 +37,10 @@ code, pre, .request-path, .status { font-family: ui-monospace, monospace; }
 .site-header > a:last-child { font-size: 0.85rem; }
 .wordmark { font-weight: 800; text-decoration: none; }
 
-.intro { padding-block: clamp(3rem, 9vw, 7rem) 2.5rem; }
+.intro { padding-block: clamp(2.5rem, 6vw, 5rem) 2rem; }
 .intro h1 {
   margin: 0;
-  font-size: clamp(2.6rem, 7vw, 6rem);
+  font-size: clamp(2.6rem, 7vw, 5.5rem);
   line-height: 0.99;
   letter-spacing: -0.07em;
   font-weight: 850;
